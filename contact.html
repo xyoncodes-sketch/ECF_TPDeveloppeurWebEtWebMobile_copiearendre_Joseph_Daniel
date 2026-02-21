@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - Vite & Gourmand</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Contactez-nous</h1>
+            <nav class="navbar">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="menus.html" class="nav-link">Nos Menus</a>
+            </nav>
+        </header>
+        <main>
+            <section class="section">
+                <p>Une question ? Une demande particulière ? N'hésitez pas à nous écrire.</p>
+                <form id="contactForm" class="auth-form" style="max-width: 600px;">
+                    <div class="form-group">
+                        <label for="contactEmail">Votre Email :</label>
+                        <input type="email" id="contactEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactTitle">Titre :</label>
+                        <input type="text" id="contactTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactDesc">Description :</label>
+                        <textarea id="contactDesc" name="description" rows="5" style="width:100%; padding:10px; border:1px solid #ccc; border-radius:4px;" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-login">Envoyer</button>
+                </form>
+            </section>
+        </main>
+        <footer></footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

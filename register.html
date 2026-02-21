@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - Vite & Gourmand</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Créer un compte</h1>
+            <nav class="navbar">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="login.html" class="nav-link">Connexion</a>
+            </nav>
+        </header>
+        <main>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <input type="text" name="lastname" placeholder="Nom" required>
+                    <input type="text" name="firstname" placeholder="Prénom" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="gsm" placeholder="Numéro GSM" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="address" placeholder="Adresse Postale" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Mot de passe (10 car. min, Maj, Min, Chiffre, Spécial)" required>
+                </div>
+                <button type="submit" class="btn-login">S'inscrire</button>
+            </form>
+        </main>
+        <footer></footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

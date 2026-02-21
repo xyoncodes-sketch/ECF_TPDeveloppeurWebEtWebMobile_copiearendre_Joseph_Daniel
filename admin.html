@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Administration - Vite & Gourmand</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Administration</h1>
+            <nav class="navbar">
+                <a href="index.html" class="nav-link">Site Public</a>
+                <a href="#" id="logoutBtn" class="nav-link">Déconnexion</a>
+            </nav>
+        </header>
+        <main>
+            <div class="account-tabs">
+                <button class="tab-btn active" onclick="showAdminTab('menus')">Menus</button>
+                <button class="tab-btn" onclick="showAdminTab('employees')">Employés</button>
+                <button class="tab-btn" onclick="showAdminTab('stats')">Statistiques</button>
+                <button class="tab-btn" onclick="showAdminTab('turnover')">Chiffre d'Affaires</button>
+            </div>
+
+            <!-- Menus Tab -->
+            <section id="tab-menus" class="admin-section">
+                <button id="showAddMenuBtn" class="btn-login">Ajouter un Menu</button>
+                
+                <div id="addMenuFormContainer" style="display:none; margin-top:20px; background:#f9f9f9; padding:15px; border-radius:8px;">
+                    <h3>Nouveau Menu</h3>
+                    <form id="addMenuForm" class="admin-form">
+                        <div class="form-group">
+                            <input type="text" name="title" placeholder="Titre" required>
+                            <input type="text" name="theme" placeholder="Thème (Noël, Pâques...)" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="description" placeholder="Description" rows="3" style="width:100%"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <input type="number" name="price" placeholder="Prix (€)" step="0.01" required>
+                            <input type="number" name="min_people" placeholder="Min Personnes" required>
+                            <input type="number" name="stock" placeholder="Stock" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="diet" placeholder="Régime (Vegan, Classique...)" required>
+                            <input type="text" name="conditions" placeholder="Conditions (ex: 48h avant)">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="images" placeholder="URLs Images (séparées par virgule)">
+                        </div>
+                        <div class="form-group">
+                            <label>Plats (Maintenez Ctrl pour plusieurs) :</label>
+                            <select name="dish_ids" id="dishSelect" multiple style="height:100px; width:100%;">
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-login">Enregistrer</button>
+                    </form>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Thème</th>
+                            <th>Prix</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminMenusTable"></tbody>
+                </table>
+            </section>
+
+            <!-- Employees Tab -->
+            <section id="tab-employees" class="admin-section" style="display:none;">
+                <h3>Gestion des Employés</h3>
+                <div class="form-group">
+                    <input type="email" id="newEmpEmail" placeholder="Email nouvel employé">
+                    <input type="password" id="newEmpPwd" placeholder="Mot de passe">
+                    <button id="createEmpBtn" class="btn-login">Créer Employé</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminEmployeesTable"></tbody>
+                </table>
+            </section>
+
+            <!-- Stats Tab (NoSQL Data) -->
+            <section id="tab-stats" class="admin-section" style="display:none;">
+                <h3>Commandes par Menu (Source NoSQL)</h3>
+                <div class="chart-container" style="position: relative; height:400px; width:100%">
+                    <canvas id="ordersChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Turnover Tab -->
+            <section id="tab-turnover" class="admin-section" style="display:none;">
+                <h3>Chiffre d'Affaires</h3>
+                <div class="filters-sidebar" style="flex-direction: row; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                    <select id="turnoverMenuSelect">
+                        <option value="">Tous les menus</option>
+                    </select>
+                    <input type="date" id="turnoverStart">
+                    <input type="date" id="turnoverEnd">
+                    <button id="filterTurnoverBtn" class="btn-login">Filtrer</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Menu</th>
+                            <th>Nombre de ventes</th>
+                            <th>CA Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="turnoverTable"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

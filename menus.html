@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Menus - Vite & Gourmand</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nos Menus</h1>
+            <p class="subtitle">Découvrez nos créations pour toutes les occasions</p>
+            <nav class="navbar">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="menus.html" class="nav-link active">Nos Menus</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="login.html" class="nav-link btn-login">Connexion</a>
+            </nav>
+        </header>
+        
+        <main>
+            <div class="menus-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <h3>Filtres</h3>
+                    <div class="filter-group">
+                        <label>Prix (Min - Max)</label>
+                        <div class="price-inputs">
+                            <input type="number" id="filterPriceMin" placeholder="Min €">
+                            <input type="number" id="filterPriceMax" placeholder="Max €">
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Personnes Min</label>
+                        <input type="number" id="filterMinPeople" placeholder="Ex: 4">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filterTheme">
+                            <option value="">Tous les thèmes</option>
+                            <option value="Noël">Noël</option>
+                            <option value="Pâques">Pâques</option>
+                            <option value="Évènement">Évènement</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="filterDiet">
+                            <option value="">Tous les régimes</option>
+                            <option value="Classique">Classique</option>
+                            <option value="Végétarien">Végétarien</option>
+                            <option value="Vegan">Vegan</option>
+                        </select>
+                    </div>
+                </aside>
+
+                <!-- Menus Grid -->
+                <div id="menusList" class="menus-grid">
+                    <p style="text-align:center;">Chargement des menus...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <!-- Footer content injected via JS or static, matching index.html -->
+            <div id="footer-content"></div>
+        </footer>
+
+        <!-- Menu Detail Modal -->
+        <div id="menuModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
